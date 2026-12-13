@@ -1,0 +1,78 @@
+name: Index
+
+# One release ships both binaries, and the manifest lists both.  The index is
+# checked by a compiler, so raise MORKO_RELEASE deliberately: the range a
+# package declares is judged by the compiler the index trusts.
+env:
+  MORKO_RELEASE: https://github.com/Fancryer/Marran/releases/download/v0.2.9.1
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: index-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install morko and marran
+        run: |
+          set -eu
+          curl -fsSL "$MORKO_RELEASE/server-manifest.json" -o server-manifest.json
+          fetch() {
+            section="$1"
+            url=$(jq -r --arg section "$section" '.[$section]["linux-x64"].url' server-manifest.json)
+            sha=$(jq -r --arg section "$section" '.[$section]["linux-x64"].sha256' server-manifest.json)
+            file=$(jq -r --arg section "$section" '.[$section]["linux-x64"].name' server-manifest.json)
+            curl -fsSL "$url" -o "$file"
+            echo "$sha  $file" | sha256sum -c -
+            gunzip -f "$file"
+          }
+          fetch assets
+          fetch morko
+          mkdir -p "$RUNNER_TEMP/bin"
+          mv marran-exe-linux-x64 "$RUNNER_TEMP/bin/marran"
+          mv morko-exe-linux-x64 "$RUNNER_TEMP/bin/morko"
+          chmod +x "$RUNNER_TEMP/bin/marran" "$RUNNER_TEMP/bin/morko"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Check the index
+        run: morko index check --build
+
+  publish:
+    name: publish
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stage the site
+        run: |
+          mkdir -p _site
+          cp -R index/. _site/
+          cp index.av _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
