@@ -74,4 +74,6 @@ The workflow downloads the `morko` and `marran` binaries of one release from
 the Mårran releases page and verifies their checksums against
 `server-manifest.json`.  `MORKO_RELEASE` in the workflow pins that release;
 raise it deliberately, because the compiler in the index's CI is also the one
-that decides whether a package builds.
+that decides whether a package builds.  The pinned release has to exist and
+carry both binaries: until it does, the check stops at the download, which is
+the intended failure rather than a broken workflow.
