@@ -1,0 +1,17 @@
+{
+  name: "range"
+  versions: [
+    {
+      name: "range"
+      version: "0.1.0"
+      marr: ">=0.2.9 <0.3.0"
+      url: "https://github.com/Fancryer/marran-range/releases/download/v0.1.0/range-0.1.0.tar.gz"
+      sha256: "sha256:5581f2ddcf7c01e9d19cf26c7800cee262a09f3779306a35ed96ab5e75e49ce2"
+      description: "Half-open integer ranges: count, sum, fold and each"
+      license: "MIT"
+      repository: "https://github.com/Fancryer/marran-range"
+      deps: []
+      yanked: false
+    }
+  ]
+}
