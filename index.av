@@ -1,3 +1,9 @@
 {
-  packages: []
+  packages: [
+    {
+      name: "range"
+      version: "0.1.0"
+      description: "Half-open integer ranges: count, sum, fold and each"
+    }
+  ]
 }
