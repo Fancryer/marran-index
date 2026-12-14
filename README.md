@@ -27,9 +27,10 @@ one added entry and its rendered lines.
 4. Open a pull request with the entry and the generated files.
 
 CI runs the same `morko index check --build`.  Nothing is merged by a machine.
-`morko publish` from a package project will write the entry and open this pull
-request for you in a later release; until then the two files are written by
-hand.
+`morko publish` from a package project builds the tarball, uploads it to the
+author's release and opens this pull request with the entry and the regenerated
+files; no step of it writes anything by hand.  A person still reviews and merges
+the pull request.
 
 An entry is an Av map with exactly these keys:
 
