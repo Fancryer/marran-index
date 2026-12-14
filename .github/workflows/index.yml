@@ -4,7 +4,7 @@ name: Index
 # checked by a compiler, so raise MORKO_RELEASE deliberately: the range a
 # package declares is judged by the compiler the index trusts.
 env:
-  MORKO_RELEASE: https://github.com/Fancryer/Marran/releases/download/v0.2.9.1
+  MORKO_RELEASE: https://github.com/Fancryer/Marran/releases/download/v0.2.9.2
 
 on:
   pull_request:
