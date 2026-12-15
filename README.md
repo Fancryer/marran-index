@@ -66,10 +66,13 @@ An entry is an Av map with exactly these keys:
 ## The site
 
 The `Index` workflow checks every pull request.  On `main` it also publishes
-`index/` plus `index.av` as the Pages site, so the registry URL is
-`https://fancryer.github.io/marran-index/` and a page is
-`https://fancryer.github.io/marran-index/tui.av`.  The repository's Pages
-source must be **GitHub Actions** for that to work.
+the site to Pages: `morko index site --out _site` renders `index.html` with
+every package and one `<name>.html` per package, and `index/` plus `index.av`
+are copied beside it.  The registry URL is
+`https://fancryer.github.io/marran-index/`, a package's page is
+`https://fancryer.github.io/marran-index/tui.html`, and its machine-readable
+entry is still `https://fancryer.github.io/marran-index/tui.av`.  The
+repository's Pages source must be **GitHub Actions** for that to work.
 
 The workflow downloads the `morko` and `marran` binaries of one release from
 the Mårran releases page and verifies their checksums against
