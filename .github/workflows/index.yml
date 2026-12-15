@@ -4,7 +4,7 @@ name: Index
 # checked by a compiler, so raise MORKO_RELEASE deliberately: the range a
 # package declares is judged by the compiler the index trusts.
 env:
-  MORKO_RELEASE: https://github.com/Fancryer/Marran/releases/download/v0.2.9.2
+  MORKO_RELEASE: https://github.com/Fancryer/Marran/releases/download/v0.2.9.3
 
 on:
   pull_request:
@@ -64,9 +64,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install morko
+        run: |
+          set -eu
+          curl -fsSL "$MORKO_RELEASE/server-manifest.json" -o server-manifest.json
+          url=$(jq -r '.morko["linux-x64"].url' server-manifest.json)
+          sha=$(jq -r '.morko["linux-x64"].sha256' server-manifest.json)
+          file=$(jq -r '.morko["linux-x64"].name' server-manifest.json)
+          curl -fsSL "$url" -o "$file"
+          echo "$sha  $file" | sha256sum -c -
+          gunzip -f "$file"
+          mkdir -p "$RUNNER_TEMP/bin"
+          mv morko-exe-linux-x64 "$RUNNER_TEMP/bin/morko"
+          chmod +x "$RUNNER_TEMP/bin/morko"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      # The site is generated, not committed: `index site` writes the HTML
+      # and the `.av` files are copied beside it, because a reader may ask
+      # for either.
       - name: Stage the site
         run: |
-          mkdir -p _site
+          morko index site --out _site
           cp -R index/. _site/
           cp index.av _site/
 
