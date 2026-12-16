@@ -10,6 +10,7 @@
       description: "Half-open integer ranges: count, sum, fold and each"
       license: "MIT"
       repository: "https://github.com/Fancryer/marran-range"
+      modules: "."
       deps: []
       yanked: false
     }
