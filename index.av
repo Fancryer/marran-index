@@ -21,6 +21,11 @@
       description: "Numeric helpers and random numbers."
     }
     {
+      name: "std.regex"
+      version: "0.2.9.5"
+      description: "Regular expressions."
+    }
+    {
       name: "std.text"
       version: "0.2.9.5"
       description: "Text, bytes, encodings, parsing, formatting, JSON and CSV."
