@@ -6,6 +6,11 @@
       description: "Half-open integer ranges: count, sum, fold and each"
     }
     {
+      name: "std.containers"
+      version: "0.2.9.5"
+      description: "Arrays, lists, maps, sets, iterators and sorting."
+    }
+    {
       name: "std.core"
       version: "0.2.9.5"
       description: "The prelude types: Maybe, Either, Ordering."
