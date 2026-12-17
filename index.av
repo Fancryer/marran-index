@@ -21,6 +21,11 @@
       description: "Numeric helpers and random numbers."
     }
     {
+      name: "std.net"
+      version: "0.2.9.5"
+      description: "Sockets and HTTP."
+    }
+    {
       name: "std.regex"
       version: "0.2.9.5"
       description: "Regular expressions."
