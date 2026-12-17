@@ -31,6 +31,11 @@
       description: "Regular expressions."
     }
     {
+      name: "std.system"
+      version: "0.2.9.5"
+      description: "Files, paths, arguments, environment, processes, time and logging."
+    }
+    {
       name: "std.text"
       version: "0.2.9.5"
       description: "Text, bytes, encodings, parsing, formatting, JSON and CSV."
