@@ -1,0 +1,22 @@
+{
+  name: "std.net"
+  version: "0.2.9.5"
+  marr: ">=0.2.9.5 <0.3.0"
+  url: "https://github.com/Fancryer/Marran/releases/download/v0.2.9.5/std.net-0.2.9.5.tar.gz"
+  sha256: "sha256:af50b0202a43c0ee05f5b70761e2b474b097c6b741b8e171da9410d0b483aa92"
+  description: "Sockets and HTTP."
+  license: "BSD-3-Clause"
+  repository: "https://github.com/Fancryer/Marran"
+  modules: "src"
+  deps: [
+    {
+      name: "std.core"
+      range: "=0.2.9.5"
+    }
+    {
+      name: "std.text"
+      range: "=0.2.9.5"
+    }
+  ]
+  yanked: false
+}
