@@ -5,5 +5,10 @@
       version: "0.1.0"
       description: "Half-open integer ranges: count, sum, fold and each"
     }
+    {
+      name: "std.core"
+      version: "0.2.9.5"
+      description: "The prelude types: Maybe, Either, Ordering."
+    }
   ]
 }
