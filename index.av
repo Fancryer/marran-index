@@ -36,6 +36,11 @@
       description: "Files, paths, arguments, environment, processes, time and logging."
     }
     {
+      name: "std.test"
+      version: "0.2.9.5"
+      description: "The test harness: cases, assertions and run_main."
+    }
+    {
       name: "std.text"
       version: "0.2.9.5"
       description: "Text, bytes, encodings, parsing, formatting, JSON and CSV."
