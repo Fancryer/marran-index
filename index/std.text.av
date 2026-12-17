@@ -1,0 +1,27 @@
+{
+  name: "std.text"
+  versions: [
+    {
+      name: "std.text"
+      version: "0.2.9.5"
+      marr: ">=0.2.9.5 <0.3.0"
+      url: "https://github.com/Fancryer/Marran/releases/download/v0.2.9.5/std.text-0.2.9.5.tar.gz"
+      sha256: "sha256:8c18ffab977af9cac5964a7b5339021aa73d254353fa76048e3063caf1fe5c2d"
+      description: "Text, bytes, encodings, parsing, formatting, JSON and CSV."
+      license: "BSD-3-Clause"
+      repository: "https://github.com/Fancryer/Marran"
+      modules: "src"
+      deps: [
+        {
+          name: "std.containers"
+          range: "=0.2.9.5"
+        }
+        {
+          name: "std.core"
+          range: "=0.2.9.5"
+        }
+      ]
+      yanked: false
+    }
+  ]
+}
