@@ -16,6 +16,11 @@
       description: "The prelude types: Maybe, Either, Ordering."
     }
     {
+      name: "std.math"
+      version: "0.2.9.5"
+      description: "Numeric helpers and random numbers."
+    }
+    {
       name: "std.text"
       version: "0.2.9.5"
       description: "Text, bytes, encodings, parsing, formatting, JSON and CSV."

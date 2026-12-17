@@ -1,0 +1,22 @@
+{
+  name: "std.math"
+  version: "0.2.9.5"
+  marr: ">=0.2.9.5 <0.3.0"
+  url: "https://github.com/Fancryer/Marran/releases/download/v0.2.9.5/std.math-0.2.9.5.tar.gz"
+  sha256: "sha256:dbf2e0563d9f57d7b614a22b3ac1632af3e43ad4badf4cda5b98c1b1e939a837"
+  description: "Numeric helpers and random numbers."
+  license: "BSD-3-Clause"
+  repository: "https://github.com/Fancryer/Marran"
+  modules: "src"
+  deps: [
+    {
+      name: "std.containers"
+      range: "=0.2.9.5"
+    }
+    {
+      name: "std.core"
+      range: "=0.2.9.5"
+    }
+  ]
+  yanked: false
+}
