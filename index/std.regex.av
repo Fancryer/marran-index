@@ -1,0 +1,31 @@
+{
+  name: "std.regex"
+  versions: [
+    {
+      name: "std.regex"
+      version: "0.2.9.5"
+      marr: ">=0.2.9.5 <0.3.0"
+      url: "https://github.com/Fancryer/Marran/releases/download/v0.2.9.5/std.regex-0.2.9.5.tar.gz"
+      sha256: "sha256:c10e8d9bfc93370f8dad34c099cf419c7773018f25cef7ae7424194a335fd459"
+      description: "Regular expressions."
+      license: "BSD-3-Clause"
+      repository: "https://github.com/Fancryer/Marran"
+      modules: "src"
+      deps: [
+        {
+          name: "std.containers"
+          range: "=0.2.9.5"
+        }
+        {
+          name: "std.core"
+          range: "=0.2.9.5"
+        }
+        {
+          name: "std.text"
+          range: "=0.2.9.5"
+        }
+      ]
+      yanked: false
+    }
+  ]
+}
