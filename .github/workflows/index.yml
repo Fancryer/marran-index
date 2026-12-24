@@ -1,10 +1,14 @@
 name: Index
 
-# One release ships both binaries, and the manifest lists both.  The index is
-# checked by a compiler, so raise MORKO_RELEASE deliberately: the range a
-# package declares is judged by the compiler the index trusts.
+# The index is checked by a compiler, so raise MORKO_CHECK_RELEASE deliberately:
+# the range a package declares is judged by the compiler the index trusts.  The
+# published entries still declare ranges below 0.3.0, so the check stays on the
+# 0.2.9.5 snapshot; the site itself is rendered by the current release, which
+# carries the Northern palette.  Unify the two once the package entries are
+# republished for the 0.3 line.
 env:
-  MORKO_RELEASE: https://github.com/Fancryer/Marran/releases/download/v0.2.9.5
+  MORKO_CHECK_RELEASE: https://github.com/Fancryer/Marran/releases/download/v0.2.9.5
+  MORKO_SITE_RELEASE: https://github.com/Fancryer/Marran/releases/download/v0.3.0
 
 on:
   pull_request:
@@ -28,7 +32,7 @@ jobs:
       - name: Install morko and marran
         run: |
           set -eu
-          curl -fsSL "$MORKO_RELEASE/server-manifest.json" -o server-manifest.json
+          curl -fsSL "$MORKO_CHECK_RELEASE/server-manifest.json" -o server-manifest.json
           fetch() {
             section="$1"
             url=$(jq -r --arg section "$section" '.[$section]["linux-x64"].url' server-manifest.json)
@@ -67,7 +71,7 @@ jobs:
       - name: Install morko
         run: |
           set -eu
-          curl -fsSL "$MORKO_RELEASE/server-manifest.json" -o server-manifest.json
+          curl -fsSL "$MORKO_SITE_RELEASE/server-manifest.json" -o server-manifest.json
           url=$(jq -r '.morko["linux-x64"].url' server-manifest.json)
           sha=$(jq -r '.morko["linux-x64"].sha256' server-manifest.json)
           file=$(jq -r '.morko["linux-x64"].name' server-manifest.json)
