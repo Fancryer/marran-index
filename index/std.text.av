@@ -23,5 +23,27 @@
       ]
       yanked: false
     }
+    {
+      name: "std.text"
+      version: "0.3.0.4"
+      marr: ">=0.3.0.4 <=0.3.0.4"
+      url: "https://github.com/Fancryer/Marran/releases/download/v0.3.0.4/std.text-0.3.0.4.tar.gz"
+      sha256: "sha256:00a47490ceb31cbf6d32f078c0e046b92ac1cbd8814a1e3dcbd84319ec35eea4"
+      description: "Text, bytes, encodings, parsing, formatting, JSON and CSV."
+      license: "BSD-3-Clause"
+      repository: "https://github.com/Fancryer/Marran"
+      modules: "src"
+      deps: [
+        {
+          name: "std.containers"
+          range: "=0.3.0.4"
+        }
+        {
+          name: "std.core"
+          range: "=0.3.0.4"
+        }
+      ]
+      yanked: false
+    }
   ]
 }
