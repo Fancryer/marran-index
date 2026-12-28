@@ -43,7 +43,7 @@ jobs:
           fetch assets
           fetch morko
           mkdir -p "$RUNNER_TEMP/bin"
-          mv marran-exe-linux-x64 "$RUNNER_TEMP/bin/marran"
+          mv marran-linux-x64 "$RUNNER_TEMP/bin/marran"
           mv morko-exe-linux-x64 "$RUNNER_TEMP/bin/morko"
           chmod +x "$RUNNER_TEMP/bin/marran" "$RUNNER_TEMP/bin/morko"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
