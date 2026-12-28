@@ -14,5 +14,27 @@
       deps: []
       yanked: false
     }
+    {
+      name: "range"
+      version: "0.2.0"
+      marr: ">=0.3.0.4 <0.4.0"
+      url: "https://github.com/Fancryer/marran-range/releases/download/v0.2.0/range-0.2.0.tar.gz"
+      sha256: "sha256:c01fe73a9a3cad4248f440733b1bd3836edaf5df2f61a673b626b8dc3cb31b3e"
+      description: "Half-open integer ranges: opaque ranges with iteration, conversion, bounds and predicates"
+      license: "MIT"
+      repository: "https://github.com/Fancryer/marran-range"
+      modules: "."
+      deps: [
+        {
+          name: "std.containers"
+          range: "=0.3.0.4"
+        }
+        {
+          name: "std.core"
+          range: "=0.3.0.4"
+        }
+      ]
+      yanked: false
+    }
   ]
 }
