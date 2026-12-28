@@ -1,0 +1,22 @@
+{
+  name: "std.system"
+  version: "0.3.0.4"
+  marr: ">=0.3.0.4 <=0.3.0.4"
+  url: "https://github.com/Fancryer/Marran/releases/download/v0.3.0.4/std.system-0.3.0.4.tar.gz"
+  sha256: "sha256:a9a4234421b39e2123623ac7753165cf9b84cc4113bc202bb0ecbb4408032cf7"
+  description: "Files, paths, arguments, environment, processes, time and logging."
+  license: "BSD-3-Clause"
+  repository: "https://github.com/Fancryer/Marran"
+  modules: "src"
+  deps: [
+    {
+      name: "std.core"
+      range: "=0.3.0.4"
+    }
+    {
+      name: "std.text"
+      range: "=0.3.0.4"
+    }
+  ]
+  yanked: false
+}
