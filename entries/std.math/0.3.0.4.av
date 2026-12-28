@@ -1,0 +1,22 @@
+{
+  name: "std.math"
+  version: "0.3.0.4"
+  marr: ">=0.3.0.4 <=0.3.0.4"
+  url: "https://github.com/Fancryer/Marran/releases/download/v0.3.0.4/std.math-0.3.0.4.tar.gz"
+  sha256: "sha256:b464b1a937821ba4f838be9e50d8e73f1e5290d646c3e7a583781746af5e5e55"
+  description: "Numeric helpers and random numbers."
+  license: "BSD-3-Clause"
+  repository: "https://github.com/Fancryer/Marran"
+  modules: "src"
+  deps: [
+    {
+      name: "std.containers"
+      range: "=0.3.0.4"
+    }
+    {
+      name: "std.core"
+      range: "=0.3.0.4"
+    }
+  ]
+  yanked: false
+}
