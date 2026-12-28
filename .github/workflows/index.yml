@@ -1,14 +1,12 @@
 name: Index
 
-# The index is checked by a compiler, so raise MORKO_CHECK_RELEASE deliberately:
-# the range a package declares is judged by the compiler the index trusts.  The
-# published entries still declare ranges below 0.3.0, so the check stays on the
-# 0.2.9.5 snapshot; the site itself is rendered by the current release, which
-# carries the Northern palette.  Unify the two once the package entries are
-# republished for the 0.3 line.
+# The index is checked and rendered by the same compiler release.  The check
+# validates every entry's pages, tarball and manifest and compiles the entries
+# whose `marr` range admits the running compiler, so historical 0.2.9.5
+# entries and the 0.3 package line share one index.
 env:
-  MORKO_CHECK_RELEASE: https://github.com/Fancryer/Marran/releases/download/v0.2.9.5
-  MORKO_SITE_RELEASE: https://github.com/Fancryer/Marran/releases/download/v0.3.0
+  MORKO_CHECK_RELEASE: https://github.com/Fancryer/Marran/releases/download/v0.3.0.5
+  MORKO_SITE_RELEASE: https://github.com/Fancryer/Marran/releases/download/v0.3.0.5
 
 on:
   pull_request:
