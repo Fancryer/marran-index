@@ -1,0 +1,13 @@
+{
+  name: "std.core"
+  version: "0.3.0.4"
+  marr: ">=0.3.0.4 <=0.3.0.4"
+  url: "https://github.com/Fancryer/Marran/releases/download/v0.3.0.4/std.core-0.3.0.4.tar.gz"
+  sha256: "sha256:919b532cec424f53d25bb11edc516bc2731c27e0fa1553bd03cf5807950cdaf1"
+  description: "The prelude types: Maybe, Either, Ordering."
+  license: "BSD-3-Clause"
+  repository: "https://github.com/Fancryer/Marran"
+  modules: "src"
+  deps: []
+  yanked: false
+}
