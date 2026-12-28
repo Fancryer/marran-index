@@ -19,5 +19,23 @@
       ]
       yanked: false
     }
+    {
+      name: "std.test"
+      version: "0.3.0.4"
+      marr: ">=0.3.0.4 <0.4.0"
+      url: "https://github.com/Fancryer/Marran/releases/download/v0.3.0.4/std.test-0.3.0.4.tar.gz"
+      sha256: "sha256:70fd67def5bd22f354417bccee47e016f399a95d6502f5632a60c660e2a8507f"
+      description: "The test harness: cases, assertions and run_main."
+      license: "BSD-3-Clause"
+      repository: "https://github.com/Fancryer/Marran"
+      modules: "src"
+      deps: [
+        {
+          name: "std.core"
+          range: "=0.3.0.4"
+        }
+      ]
+      yanked: false
+    }
   ]
 }
