@@ -1,0 +1,18 @@
+{
+  name: "std.containers"
+  version: "0.3.0.4"
+  marr: ">=0.3.0.4 <=0.3.0.4"
+  url: "https://github.com/Fancryer/Marran/releases/download/v0.3.0.4/std.containers-0.3.0.4.tar.gz"
+  sha256: "sha256:75297660274701517bce05c9030123ab940cbda55620987db7d4e160759cb564"
+  description: "Arrays, lists, maps, sets, iterators and sorting."
+  license: "BSD-3-Clause"
+  repository: "https://github.com/Fancryer/Marran"
+  modules: "src"
+  deps: [
+    {
+      name: "std.core"
+      range: "=0.3.0.4"
+    }
+  ]
+  yanked: false
+}
